@@ -3,245 +3,295 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Електронний зошит: Тригонометричні рівняння</title>
+    <title>Електронний зошит: Найпростіші тригонометричні рівняння</title>
     
-    <!-- Tailwind CSS для стилізації -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     
-    <!-- KaTeX: Підключаємо стилі та основні бібліотеки (без defer для гарантованого завантаження перед рендером) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
-    <!-- Верхня панель (Прогрес) -->
     <header class="sticky top-0 bg-white/90 backdrop-blur border-b border-slate-200 z-50">
         <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
             <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Електронний робочий зошит</span>
-                <h1 class="text-xl font-bold text-slate-900">Тригонометричні рівняння</h1>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Параграф 16 · Алгебра 10 клас</span>
+                <h1 class="text-xl font-bold text-slate-900">Найпростіші тригонометричні рівняння</h1>
             </div>
-            <div class="bg-indigo-50 border border-indigo-100 rounded-lg px-4 py-2 text-right">
-                <span class="text-xs text-indigo-600 font-medium block">Ваш результат:</span>
-                <span id="total-score" class="text-lg font-bold text-indigo-900">0 / 3</span>
+            <div class="bg-indigo-50 border border-indigo-100 rounded-lg px-4 py-2 text-right shadow-xs">
+                <span class="text-xs text-indigo-600 font-medium block">Успішність на уроці:</span>
+                <span id="total-score" class="text-lg font-bold text-indigo-900">0 / 4</span>
             </div>
         </div>
     </header>
 
     <main class="max-w-4xl mx-auto px-4 py-8 space-y-8">
 
-        <!-- Блок теорії -->
-        <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <section class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200">
             <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
                 <span class="p-1.5 bg-indigo-100 text-indigo-700 rounded-lg text-sm">📖</span>
-                Короткий теоретичний екскурс
+                1. Обернені тригонометричні функції (Аркфункції)
             </h2>
-            <div class="space-y-3 text-slate-600 leading-relaxed">
-                <p><strong>Найпростішими тригонометричними рівняннями</strong> називають рівняння виду $f(x) = a$, де $f$ — одна з чотирьох основних тригонометричних функцій.</p>
-                <p>Нагадаємо загальні формули розв'язків для базових рівнянь:</p>
-                <div class="bg-slate-50 p-4 rounded-xl space-y-2 overflow-x-auto my-3 border border-slate-100">
-                    <div>1. $\sin x = a \implies x = (-1)^n \arcsin a + \pi n, \quad n \in \mathbb{Z}$ (при $|a| \le 1$)</div>
-                    <div>2. $\cos x = a \implies x = \pm \arccos a + 2\pi n, \quad n \in \mathbb{Z}$ (при $|a| \le 1$)</div>
-                    <div>3. $\tan x = a \implies x = \arctan a + \pi n, \quad n \in \mathbb{Z}$</div>
+            <div class="space-y-4 text-slate-600 leading-relaxed">
+                <p>Перед розв'язуванням рівнянь важливо чітко пам'ятати проміжки (ОДЗ та множину значень) для обернених функцій:</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-2">
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <span class="font-semibold text-indigo-700">$\arcsin a$</span> — кут із проміжку $\left[-\frac{\pi}{2}; \frac{\pi}{2}\right]$, синус якого дорівнює $a$.
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <span class="font-semibold text-indigo-700">$\arccos a$</span> — кут із проміжку $[0; \pi]$, косинус якого дорівнює $a$.
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <span class="font-semibold text-indigo-700">$\operatorname{tg} a$</span> — кут із проміжку $\left(-\frac{\pi}{2}; \frac{\pi}{2}\right)$, тангенс якого дорівнює $a$.
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <span class="font-semibold text-indigo-700">$\operatorname{ctg} a$</span> — кут із проміжку $(0; \pi)$, котангенс якого дорівнює $a$.
+                    </div>
                 </div>
-                <p class="text-sm bg-amber-50 text-amber-800 p-3 rounded-lg border border-amber-200">
-                    ⚠️ <strong>Зверніть увагу:</strong> Якщо $|a| > 1$, рівняння $\sin x = a$ та $\cos x = a$ розв'язків не мають!
+
+                <h3 class="font-bold text-slate-900 pt-2">Важливе застереження параграфа:</h3>
+                <p class="text-sm bg-rose-50 text-rose-900 p-3 rounded-xl border border-rose-200 font-medium">
+                    ⚠️ Рівняння $\sin x = a$ та $\cos x = a$ мають розв'язки ТІЛЬКИ тоді, коли $|a| \le 1$. Якщо значення більше за 1 або менше за -1 (наприклад, $\sin x = \frac{9}{8}$ або $\cos x = -1,2$), то рівняння РОЗВ'ЯЗКІВ НЕ МАЄ ($\varnothing$).
                 </p>
             </div>
         </section>
 
-        <!-- Практичний блок -->
-        <h2 class="text-xl font-bold text-slate-900 pt-4">Практичні завдання для перевірки</h2>
+        <section class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200">
+            <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <span class="p-1.5 bg-amber-100 text-amber-700 rounded-lg text-sm">💡</span>
+                2. Зразки розв'язання завдань (із матеріалів уроку)
+            </h2>
+            <div class="space-y-4">
+                <div class="border-l-4 border-indigo-500 pl-4 py-1">
+                    <h4 class="font-semibold text-slate-900">Приклад 1 (Робота з ОДЗ та пастками):</h4>
+                    <p class="text-slate-600 text-sm mt-1">Розв'язати рівняння: $\cos x = \frac{\pi}{3}$.</p>
+                    <p class="text-slate-750 text-sm mt-1 font-medium bg-slate-50 p-2 rounded-lg">
+                        <strong>Розв'язання:</strong> Оскільки $\pi \approx 3,14$, то $\frac{\pi}{3} \approx 1,05$. Число $1,05 > 1$, що виходить за межі допустимих значень косинуса. <br>
+                        <span class="text-rose-600 font-bold">Відповідь: розв'язків немає ($\varnothing$).</span>
+                    </p>
+                </div>
 
-        <!-- ЗАВДАННЯ 1 (Тест) -->
-        <section id="task1-card" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 transition-all duration-300">
-            <div class="flex justify-between items-start mb-4">
-                <span class="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md text-xs font-semibold">Завдання 1 · Тест</span>
+                <div class="border-l-4 border-indigo-500 pl-4 py-1">
+                    <h4 class="font-semibold text-slate-900">Приклад 2 (Градусна міра кута):</h4>
+                    <p class="text-slate-600 text-sm mt-1">Розв'язати рівняння: $\operatorname{ctg}(x + 40^\circ) = -1$.</p>
+                    <p class="text-slate-750 text-sm mt-1 font-medium bg-slate-50 p-2 rounded-lg">
+                        <strong>Rozv'yazannya:</strong> Переходимо до градусів. Оскільки $\operatorname{arcctg}(-1) = 135^\circ$, а період котангенса $\pi k = 180^\circ k$: <br>
+                        $x + 40^\circ = 135^\circ + 180^\circ k$ <br>
+                        $x = 135^\circ - 40^\circ + 180^\circ k \implies x = 95^\circ + 180^\circ k, \ k \in \mathbb{Z}$.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="text-xl font-extrabold text-slate-900 pt-4 flex items-center gap-2">
+            <span class="p-2 bg-emerald-100 text-emerald-800 rounded-xl">✍️</span>
+            Виконай завдання прямо зараз:
+        </h2>
+
+        <section id="task1-card" class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200 transition-all duration-300">
+            <div class="flex justify-between items-start mb-3">
+                <span class="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md text-xs font-semibold">Вправа 16.3 (1) · Тест</span>
                 <span id="task1-badge" class="hidden text-xs font-medium px-2.5 py-1 rounded-md"></span>
             </div>
             <h3 class="text-base font-semibold text-slate-900 mb-4">
-                Знайдіть загальний розв'язок рівняння: $\cos x = \frac{\sqrt{3}}{2}$
+                Обчисліть точне табличне значення виразу: $\arcsin\left(-\frac{\sqrt{2}}{2}\right)$
             </h3>
-            
-            <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
-                    <input type="radio" name="task1" value="A" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-slate-300">
-                    <span>$x = \pm \frac{\pi}{3} + 2\pi n, \quad n \in \mathbb{Z}$</span>
+                    <input type="radio" name="task1" value="A" class="w-4 h-4 text-indigo-600">
+                    <span>$\frac{\pi}{4}$</span>
                 </label>
                 <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
-                    <input type="radio" name="task1" value="B" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-slate-300">
-                    <span>$x = \pm \frac{\pi}{6} + 2\pi n, \quad n \in \mathbb{Z}$</span>
+                    <input type="radio" name="task1" value="B" class="w-4 h-4 text-indigo-600">
+                    <span>$-\frac{\pi}{4}$</span>
                 </label>
                 <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
-                    <input type="radio" name="task1" value="C" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-slate-300">
-                    <span>$x = (-1)^n \frac{\pi}{6} + \pi n, \quad n \in \mathbb{Z}$</span>
+                    <input type="radio" name="task1" value="C" class="w-4 h-4 text-indigo-600">
+                    <span>$\frac{3\pi}{4}$</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="task1" value="D" class="w-4 h-4 text-indigo-600">
+                    <span>$-\frac{\pi}{2}$</span>
                 </label>
             </div>
-
-            <button onclick="checkTask1()" id="task1-btn" class="mt-4 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-xl transition shadow-sm cursor-pointer">
-                Перевірити відповідь
-            </button>
+            <button onclick="checkTask1()" class="mt-4 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-xl transition cursor-pointer">Перевірити</button>
         </section>
 
-        <!-- ЗАВДАННЯ 2 (Введення числа) -->
-        <section id="task2-card" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 transition-all duration-300">
-            <div class="flex justify-between items-start mb-4">
-                <span class="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md text-xs font-semibold">Завдання 2 · Введення значення</span>
+        <section id="task2-card" class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200 transition-all duration-300">
+            <div class="flex justify-between items-start mb-3">
+                <span class="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md text-xs font-semibold">Вправа 16.9 · Логічний вибір</span>
                 <span id="task2-badge" class="hidden text-xs font-medium px-2.5 py-1 rounded-md"></span>
             </div>
-            <h3 class="text-base font-semibold text-slate-900 mb-2">
-                Знайдіть найменший додатний корінь рівняння: $\sin x = \frac{1}{2}$
+            <h3 class="text-base font-semibold text-slate-900 mb-4">
+                Серед наведених найпростіших тригонометричних рівнянь оберіть те, яке <strong class="text-rose-600">не має жодного розв'язку</strong>:
             </h3>
-            <p class="text-xs text-slate-500 mb-4">Відповідь запишіть у <strong>градусах</strong> (лише число, без значка °). Наприклад: 30</p>
-            
-            <div class="max-w-xs">
-                <input type="text" id="task2-input" placeholder="Введіть число..." class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition bg-slate-50 text-slate-900 font-medium">
+            <div class="space-y-3">
+                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="task2" value="A" class="w-4 h-4 text-indigo-600">
+                    <span>$\sin x = 0$</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="task2" value="B" class="w-4 h-4 text-indigo-600">
+                    <span>$\cos x = -1$</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="task2" value="C" class="w-4 h-4 text-indigo-600">
+                    <span>$\sin x = \frac{9}{8}$</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="task2" value="D" class="w-4 h-4 text-indigo-600">
+                    <span>$\operatorname{tg} x = 4$</span>
+                </label>
             </div>
-
-            <button onclick="checkTask2()" id="task2-btn" class="mt-4 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-xl transition shadow-sm cursor-pointer">
-                Перевірити відповідь
-            </button>
+            <button onclick="checkTask2()" class="mt-4 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-xl transition cursor-pointer">Перевірити</button>
         </section>
 
-        <!-- ЗАВДАННЯ 3 (Логіка / Кількість коренів) -->
-        <section id="task3-card" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 transition-all duration-300">
-            <div class="flex justify-between items-start mb-4">
-                <span class="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md text-xs font-semibold">Завдання 3 · Аналіз розв'язків</span>
+        <section id="task3-card" class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200 transition-all duration-300">
+            <div class="flex justify-between items-start mb-3">
+                <span class="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md text-xs font-semibold">Задача 5 (2) · Числове введення</span>
                 <span id="task3-badge" class="hidden text-xs font-medium px-2.5 py-1 rounded-md"></span>
             </div>
             <h3 class="text-base font-semibold text-slate-900 mb-2">
-                Скільки коренів має рівняння $2\cos^2 x - \cos x = 0$ на проміжку $[0; \pi]$?
+                Спираючись на приклад розв'язання №2 вище, знайдіть значення кореня рівняння $\operatorname{ctg}(x + 40^\circ) = -1$ для значення періоду $k = 0$.
             </h3>
-            
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
-                <label class="flex items-center justify-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition text-center font-medium">
-                    <input type="radio" name="task3" value="0" class="sr-only peer">
-                    <span class="w-full py-1 rounded-lg peer-checked:bg-indigo-100 peer-checked:text-indigo-900 peer-checked:border-indigo-300 border border-transparent">жодного</span>
+            <p class="text-xs text-slate-500 mb-4">Введіть числове значення у градусах (лише число, наприклад: 45)</p>
+            <div class="max-w-xs">
+                <input type="text" id="task3-input" placeholder="Ваша відповідь..." class="w-full px-4 py-2.5 border border-slate-300 rounded-xl outline-none bg-slate-50 text-slate-900 font-medium focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <button onclick="checkTask3()" class="mt-4 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-xl transition cursor-pointer">Перевірити</button>
+        </section>
+
+        <section id="task4-card" class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200 transition-all duration-300">
+            <div class="flex justify-between items-start mb-3">
+                <span class="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md text-xs font-semibold">Вправа 16.11 (1) · Складніший аргумент</span>
+                <span id="task4-badge" class="hidden text-xs font-medium px-2.5 py-1 rounded-md"></span>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 mb-4">
+                Якою буде правильна формула розв'язку для рівняння з подвійним аргументом: $\sin 2x = 1$?
+            </h3>
+            <div class="space-y-3">
+                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="task4" value="A" class="w-4 h-4 text-indigo-600">
+                    <span>$x = \frac{\pi}{4} + \pi k, \ k \in \mathbb{Z}$</span>
                 </label>
-                <label class="flex items-center justify-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition text-center font-medium">
-                    <input type="radio" name="task3" value="1" class="sr-only peer">
-                    <span class="w-full py-1 rounded-lg peer-checked:bg-indigo-100 peer-checked:text-indigo-900 peer-checked:border-indigo-300 border border-transparent">1 корінь</span>
+                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="task4" value="B" class="w-4 h-4 text-indigo-600">
+                    <span>$x = \frac{\pi}{2} + 2\pi k, \ k \in \mathbb{Z}$</span>
                 </label>
-                <label class="flex items-center justify-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition text-center font-medium">
-                    <input type="radio" name="task3" value="2" class="sr-only peer">
-                    <span class="w-full py-1 rounded-lg peer-checked:bg-indigo-100 peer-checked:text-indigo-900 peer-checked:border-indigo-300 border border-transparent">2 корені</span>
-                </label>
-                <label class="flex items-center justify-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition text-center font-medium">
-                    <input type="radio" name="task3" value="3" class="sr-only peer">
-                    <span class="w-full py-1 rounded-lg peer-checked:bg-indigo-100 peer-checked:text-indigo-900 peer-checked:border-indigo-300 border border-transparent">3 корені</span>
+                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="task4" value="C" class="w-4 h-4 text-indigo-600">
+                    <span>$x = \frac{\pi}{4} + 2\pi k, \ k \in \mathbb{Z}$</span>
                 </label>
             </div>
-
-            <button onclick="checkTask3()" id="task3-btn" class="mt-5 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-xl transition shadow-sm cursor-pointer">
-                Перевірити відповідь
-            </button>
+            <button onclick="checkTask4()" class="mt-4 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-xl transition cursor-pointer">Перевірити</button>
         </section>
 
     </main>
 
-    <!-- Логіка роботи додатка (JavaScript) -->
     <script>
-        // Ініціалізація математичного рендереру з підтримкою $...$ та $$...$$
+        // Ініціалізація математичного рендереру KaTeX
         document.addEventListener("DOMContentLoaded", function() {
             renderMathInElement(document.body, {
                 delimiters: [
                     {left: '$$', right: '$$', display: true},
-                    {left: '$', right: '$', display: false},
-                    {left: '\\(', right: '\\)', display: false},
-                    {left: '\\[', right: '\\]', display: true}
+                    {left: '$', right: '$', display: false}
                 ],
                 throwOnError : false
             });
         });
 
-        // Глобальний стан балів
-        let scores = { task1: 0, task2: 0, task3: 0 };
+        // Система підрахунку результатів
+        let finalResults = { t1: 0, t2: 0, t3: 0, t4: 0 };
 
-        function updateGlobalScore() {
-            const total = scores.task1 + scores.task2 + scores.task3;
-            document.getElementById('total-score').innerText = `${total} / 3`;
+        function updateScoreboard() {
+            const sum = finalResults.t1 + finalResults.t2 + finalResults.t3 + finalResults.t4;
+            document.getElementById('total-score').innerText = `${sum} / 4`;
         }
 
-        // Перевірка Завдання 1
         function checkTask1() {
-            const selected = document.querySelector('input[name="task1"]:checked');
+            const checked = document.querySelector('input[name="task1"]:checked');
             const card = document.getElementById('task1-card');
             const badge = document.getElementById('task1-badge');
+            if (!checked) return alert("Оберіть відповідь!");
 
-            if (!selected) {
-                alert("Будь ласка, оберіть варіант відповіді!");
-                return;
-            }
-
-            if (selected.value === 'B') {
-                scores.task1 = 1;
-                card.className = "bg-emerald-50/50 rounded-2xl p-6 shadow-sm border-2 border-emerald-500 transition-all duration-300";
+            if (checked.value === 'B') {
+                finalResults.t1 = 1;
+                card.className = "bg-emerald-50/40 rounded-2xl p-6 shadow-xs border-2 border-emerald-500 transition-all duration-300";
                 badge.className = "text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800";
-                badge.innerText = "Правильно! +1 бал";
+                badge.innerText = "Правильно! Оскільки функція непарна: arcsin(-a) = -arcsin(a).";
             } else {
-                scores.task1 = 0;
-                card.className = "bg-rose-50/50 rounded-2xl p-6 shadow-sm border-2 border-rose-400 transition-all duration-300";
+                finalResults.t1 = 0;
+                card.className = "bg-rose-50/40 rounded-2xl p-6 shadow-xs border-2 border-rose-400 transition-all duration-300";
                 badge.className = "text-xs font-semibold px-2.5 py-1 rounded-md bg-rose-100 text-rose-800";
-                badge.innerText = "Неправильно. Спробуйте ще раз";
+                badge.innerText = "Помилка. Згадайте проміжок для арксинуса.";
             }
-            
             badge.classList.remove('hidden');
-            updateGlobalScore();
+            updateScoreboard();
         }
 
-        // Перевірка Завдання 2
         function checkTask2() {
-            const inputVal = document.getElementById('task2-input').value.trim();
+            const checked = document.querySelector('input[name="task2"]:checked');
             const card = document.getElementById('task2-card');
             const badge = document.getElementById('task2-badge');
+            if (!checked) return alert("Оберіть відповідь!");
 
-            if (inputVal === '') {
-                alert("Введіть числову відповідь!");
-                return;
-            }
-
-            if (parseInt(inputVal) === 30) {
-                scores.task2 = 1;
-                card.className = "bg-emerald-50/50 rounded-2xl p-6 shadow-sm border-2 border-emerald-500 transition-all duration-300";
+            if (checked.value === 'C') {
+                finalResults.t2 = 1;
+                card.className = "bg-emerald-50/40 rounded-2xl p-6 shadow-xs border-2 border-emerald-500 transition-all duration-300";
                 badge.className = "text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800";
-                badge.innerText = "Правильно! +1 бал";
+                badge.innerText = "Правильно! 9/8 = 1.125, що строго більше за 1.";
             } else {
-                scores.task2 = 0;
-                card.className = "bg-rose-50/50 rounded-2xl p-6 shadow-sm border-2 border-rose-400 transition-all duration-300";
+                finalResults.t2 = 0;
+                card.className = "bg-rose-50/40 rounded-2xl p-6 shadow-xs border-2 border-rose-400 transition-all duration-300";
                 badge.className = "text-xs font-semibold px-2.5 py-1 rounded-md bg-rose-100 text-rose-800";
-                badge.innerText = "Помилка. Згадайте першу чверть";
+                badge.innerText = "Неправильно. Тангенс може набувати будь-яких значень, а синус обмежений.";
             }
-
             badge.classList.remove('hidden');
-            updateGlobalScore();
+            updateScoreboard();
         }
 
-        // Перевірка Завдання 3
         function checkTask3() {
-            const selected = document.querySelector('input[name="task3"]:checked');
+            const value = document.getElementById('task3-input').value.trim();
             const card = document.getElementById('task3-card');
             const badge = document.getElementById('task3-badge');
+            if (value === '') return alert("Введіть число!");
 
-            if (!selected) {
-                alert("Оберіть один з варіантів кількості коренів!");
-                return;
-            }
-
-            if (selected.value === '2') {
-                scores.task3 = 1;
-                card.className = "bg-emerald-50/50 rounded-2xl p-6 shadow-sm border-2 border-emerald-500 transition-all duration-300";
+            if (parseInt(value) === 95) {
+                finalResults.t3 = 1;
+                card.className = "bg-emerald-50/40 rounded-2xl p-6 shadow-xs border-2 border-emerald-500 transition-all duration-300";
                 badge.className = "text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800";
-                badge.innerText = "Чудово! Корені: π/2 та π/3. +1 бал";
+                badge.innerText = "Чудово! x = 95° (при k=0).";
             } else {
-                scores.task3 = 0;
-                card.className = "bg-rose-50/50 rounded-2xl p-6 shadow-sm border-2 border-rose-400 transition-all duration-300";
+                finalResults.t3 = 0;
+                card.className = "bg-rose-50/40 rounded-2xl p-6 shadow-xs border-2 border-rose-400 transition-all duration-300";
                 badge.className = "text-xs font-semibold px-2.5 py-1 rounded-md bg-rose-100 text-rose-800";
-                badge.innerText = "Неправильно. Розкладіть на множники";
+                badge.innerText = "Неправильно. Виконайте віднімання: 135 - 40.";
             }
-
             badge.classList.remove('hidden');
-            updateGlobalScore();
+            updateScoreboard();
+        }
+
+        function checkTask4() {
+            const checked = document.querySelector('input[name="task4"]:checked');
+            const card = document.getElementById('task4-card');
+            const badge = document.getElementById('task4-badge');
+            if (!checked) return alert("Оберіть відповідь!");
+
+            if (checked.value === 'A') {
+                finalResults.t4 = 1;
+                card.className = "bg-emerald-50/40 rounded-2xl p-6 shadow-xs border-2 border-emerald-500 transition-all duration-300";
+                badge.className = "text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800";
+                badge.innerText = "Правильно! 2x = π/2 + 2πk, ділимо на 2 і отримуємо π/4 + πk.";
+            } else {
+                finalResults.t4 = 0;
+                card.className = "bg-rose-50/40 rounded-2xl p-6 shadow-xs border-2 border-rose-400 transition-all duration-300";
+                badge.className = "text-xs font-semibold px-2.5 py-1 rounded-md bg-rose-100 text-rose-800";
+                badge.innerText = "Помилка. Не забудьте поділити період 2πk на 2.";
+            }
+            badge.classList.remove('hidden');
+            updateScoreboard();
         }
     </script>
 </body>
